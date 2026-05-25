@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Alquiler de Películas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans antialiased text-gray-800">
+
+    <div class="min-h-screen flex flex-col">
+        
+        <header class="bg-indigo-600 text-white shadow-md p-5">
+            <h1 class="text-2xl font-bold text-center">🍿 CinePoli - Panel de Administración</h1>
+        </header>
+
+        <nav class="bg-white border-b border-gray-200 flex justify-center space-x-4 p-3 shadow-sm">
+            <button id="btn-categorias" onclick="cambiarPestana('categorias')" class="tab-btn px-4 py-2 font-semibold text-indigo-600 border-b-2 border-indigo-600">Categorías</button>
+            <button id="btn-idiomas" onclick="cambiarPestana('idiomas')" class="tab-btn px-4 py-2 font-semibold text-gray-500 hover:text-indigo-600">Idiomas</button>
+            <button id="btn-clientes" onclick="cambiarPestana('clientes')" class="tab-btn px-4 py-2 font-semibold text-gray-500 hover:text-indigo-600">Clientes</button>
+            <button id="btn-peliculas" onclick="cambiarPestana('peliculas')" class="tab-btn px-4 py-2 font-semibold text-gray-500 hover:text-indigo-600">Películas</button>
+            <button id="btn-alquileres" onclick="cambiarPestana('alquileres')" class="tab-btn px-4 py-2 font-semibold text-gray-500 hover:text-indigo-600">Alquileres</button>
+        </nav>
+
+        <main class="flex-grow p-6 max-w-7xl mx-auto w-full">
+
+            <section id="sec-categorias" class="tab-content block grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Nueva Categoría</h2>
+                    <form id="form-categoria" onsubmit="guardarCategoria(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Categoría</label>
+                            <input type="text" id="cat-nombre" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Categoría</button>
+                    </form>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
+                    <h2 class="text-lg font-bold mb-4 text-gray-700">Listado de Categorías</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Nombre</th>
+                                </tr>
+                            </tbody>
+                            <tbody id="tabla-categorias"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-idiomas" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Nuevo Idioma</h2>
+                    <form id="form-idioma" onsubmit="guardarIdioma(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Idioma</label>
+                            <input type="text" id="idioma-nombre" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Idioma</button>
+                    </form>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
+                    <h2 class="text-lg font-bold mb-4 text-gray-700">Listado de Idiomas</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Idioma</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-idiomas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+           <section id="sec-clientes" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Nuevo Cliente</h2>
+                    <form id="form-cliente" onsubmit="guardarCliente(event)">
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                            <input type="text" id="cli-nombre" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Apellido</label>
+                            <input type="text" id="cli-apellido" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                            <input type="email" id="cli-correo" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Cliente</button>
+                    </form>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
+                    <h2 class="text-lg font-bold mb-4 text-gray-700">Listado de Clientes</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Nombre Completo</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Correo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-clientes"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-peliculas" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Nueva Película</h2>
+                    <form id="form-pelicula" onsubmit="guardarPelicula(event)">
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Título de la Película</label>
+                            <input type="text" id="pel-titulo" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Categoría (ID)</label>
+                            <select id="pel-categoria" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                                <option value="">Seleccione una categoría...</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Idioma (ID)</label>
+                            <select id="pel-idioma" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                                <option value="">Seleccione un idioma...</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Película</button>
+                    </form>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
+                    <h2 class="text-lg font-bold mb-4 text-gray-700">Listado de Películas</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Título</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Cat ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Idioma ID</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-peliculas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-alquileres" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Registrar Alquiler</h2>
+                    <form id="form-alquiler" onsubmit="guardarAlquiler(event)">
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Cliente</label>
+                            <select id="alq-cliente" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                                <option value="">Seleccione un cliente...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Película</label>
+                            <select id="alq-pelicula" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                                <option value="">Seleccione una película...</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Alquiler</label>
+                            <input type="date" id="alq-fecha" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Registrar Alquiler</button>
+                    </form>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
+                    <h2 class="text-lg font-bold mb-4 text-gray-700">Registro General de Alquileres</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Cliente ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Película ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-alquileres"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section> 
+
+        </main>
+    </div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    cargarCategorias();
+    cargarIdiomas();
+    cargarClientes();
+    cargarPeliculas();
+    cargarAlquileres();
+});
+
+// ============================================================
+// FUNCIONES GET
+// ============================================================
+
+function cargarCategorias() {
+    fetch('/categorias')
+        .then(res => res.json())
+        .then(datos => {
+            const tbody = document.getElementById('tabla-categorias');
+            const selectPel = document.getElementById('pel-categoria');
+            tbody.innerHTML = '';
+            selectPel.innerHTML = '<option value="">Seleccione una categoría...</option>';
+
+            datos.forEach(c => {
+                tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
+                    <td class="p-3 text-sm">${c.id}</td>
+                    <td class="p-3 text-sm">${c.nombre}</td>
+                </tr>`;
+                selectPel.innerHTML += `<option value="${c.id}">${c.nombre}</option>`;
+            });
+        });
+}
+
+function cargarIdiomas() {
+    fetch('/idiomas')
+        .then(res => res.json())
+        .then(datos => {
+            const tbody = document.getElementById('tabla-idiomas');
+            const selectPel = document.getElementById('pel-idioma');
+            tbody.innerHTML = '';
+            selectPel.innerHTML = '<option value="">Seleccione un idioma...</option>';
+
+            datos.forEach(i => {
+                tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
+                    <td class="p-3 text-sm">${i.id}</td>
+                    <td class="p-3 text-sm">${i.nombre}</td>
+                </tr>`;
+                selectPel.innerHTML += `<option value="${i.id}">${i.nombre}</option>`;
+            });
+        });
+}
+
+function cargarClientes() {
+    fetch('/clientes')
+        .then(res => res.json())
+        .then(datos => {
+            const tbody = document.getElementById('tabla-clientes');
+            const selectAlq = document.getElementById('alq-cliente');
+            tbody.innerHTML = '';
+            selectAlq.innerHTML = '<option value="">Seleccione un cliente...</option>';
+
+            datos.forEach(c => {
+                tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
+                    <td class="p-3 text-sm">${c.id}</td>
+                    <td class="p-3 text-sm">${c.nombre} ${c.apellido}</td>
+                    <td class="p-3 text-sm">${c.correo}</td>
+                </tr>`;
+                selectAlq.innerHTML += `<option value="${c.id}">${c.nombre} ${c.apellido}</option>`;
+            });
+        });
+}
+
+function cargarPeliculas() {
+    fetch('/peliculas')
+        .then(res => res.json())
+        .then(datos => {
+            const tbody = document.getElementById('tabla-peliculas');
+            const selectAlq = document.getElementById('alq-pelicula');
+            tbody.innerHTML = '';
+            selectAlq.innerHTML = '<option value="">Seleccione una película...</option>';
+
+            datos.forEach(p => {
+                tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
+                    <td class="p-3 text-sm">${p.id}</td>
+                    <td class="p-3 text-sm">${p.titulo}</td>
+                    <td class="p-3 text-sm">${p.categoria_id}</td>
+                    <td class="p-3 text-sm">${p.idioma_id}</td>
+                </tr>`;
+                selectAlq.innerHTML += `<option value="${p.id}">${p.titulo}</option>`;
+            });
+        });
+}
+
+function cargarAlquileres() {
+    fetch('/alquileres')
+        .then(res => res.json())
+        .then(datos => {
+            const tbody = document.getElementById('tabla-alquileres');
+            tbody.innerHTML = '';
+            datos.forEach(a => {
+                tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
+                    <td class="p-3 text-sm">${a.id}</td>
+                    <td class="p-3 text-sm">${a.cliente_id}</td>
+                    <td class="p-3 text-sm">${a.pelicula_id}</td>
+                    <td class="p-3 text-sm">${a.fecha}</td>
+                </tr>`;
+            });
+        });
+}
+
+// ============================================================
+// FUNCIONES POST
+// ============================================================
+
+function guardarCategoria(event) {
+    event.preventDefault();
+    const objetoCategoria = { nombre: document.getElementById('cat-nombre').value };
+
+    fetch('/categories' in window ? '/categories' : '/categorias', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(objetoCategoria)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error) alert("Error: " + data.error);
+        else {
+            alert(data.message);
+            document.getElementById('form-categoria').reset();
+            cargarCategorias();
+        }
+    });
+}
+
+function guardarIdioma(event) {
+    event.preventDefault();
+    const objetoIdioma = { nombre: document.getElementById('idioma-nombre').value };
+
+    fetch('/idiomas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(objetoIdioma)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error) alert("Error: " + data.error);
+        else {
+            alert(data.message);
+            document.getElementById('form-idioma').reset();
+            cargarIdiomas();
+        }
+    });
+}
+
+function guardarCliente(event) {
+    event.preventDefault();
+    const objetoCliente = {
+        nombre: document.getElementById('cli-nombre').value,
+        apellido: document.getElementById('cli-apellido').value,
+        correo: document.getElementById('cli-correo').value
+    };
+
+    fetch('/clientes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(objetoCliente)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error) alert("Error: " + data.error);
+        else {
+            alert(data.message);
+            document.getElementById('form-cliente').reset();
+            cargarClientes();
+        }
+    });
+}
+
+function guardarPelicula(event) {
+    event.preventDefault();
+    const objetoPelicula = {
+        titulo: document.getElementById('pel-titulo').value,
+        categoria_id: parseInt(document.getElementById('pel-categoria').value),
+        idioma_id: parseInt(document.getElementById('pel-idioma').value)
+    };
+
+    fetch('/peliculas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(objetoPelicula)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error) alert("Error: " + data.error);
+        else {
+            alert(data.message);
+            document.getElementById('form-pelicula').reset();
+            cargarPeliculas();
+        }
+    });
+}
+
+function guardarAlquiler(event) {
+    event.preventDefault();
+    const objetoAlquiler = {
+        cliente_id: parseInt(document.getElementById('alq-cliente').value),
+        pelicula_id: parseInt(document.getElementById('alq-pelicula').value),
+        fecha: document.getElementById('alq-fecha').value
+    };
+
+    fetch('/alquileres', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(objetoAlquiler)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error) alert("Error: " + data.error);
+        else {
+            alert(data.message);
+            document.getElementById('form-alquiler').reset();
+            cargarAlquileres();
+        }
+    });
+}
+
+
+function cambiarPestana(idSeccion) {
+    
+    document.querySelectorAll('.tab-content').forEach(sec => {
+        sec.classList.remove('block');
+        sec.classList.add('hidden');
+    });
+
+   
+    const seccionActiva = document.getElementById('sec-' + idSeccion);
+    if(seccionActiva) {
+        seccionActiva.classList.remove('hidden');
+        seccionActiva.classList.add('block');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-indigo-600', 'border-b-2', 'border-indigo-600');
+        btn.classList.add('text-gray-500');
+    });
+
+    const botonActivo = document.getElementById('btn-' + idSeccion);
+    if(botonActivo) {
+        botonActivo.classList.remove('text-gray-500');
+        botonActivo.classList.add('text-indigo-600', 'border-b-2', 'border-indigo-600');
+    }
+}
+    </script>
+</body>
+</html>
