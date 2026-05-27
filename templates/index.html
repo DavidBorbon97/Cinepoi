@@ -26,13 +26,14 @@
 
             <section id="sec-categorias" class="tab-content block grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Nueva Categoría</h2>
+                    <h2 id="titulo-form-cat" class="text-lg font-bold mb-4 text-indigo-600">Nueva Categoría</h2>
                     <form id="form-categoria" onsubmit="guardarCategoria(event)">
+                        <input type="hidden" id="cat-id">
                         <div class="mb-4">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Categoría</label>
                             <input type="text" id="cat-nombre" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
-                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Categoría</button>
+                        <button type="submit" id="btn-submit-cat" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Categoría</button>
                     </form>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
@@ -43,8 +44,9 @@
                                 <tr class="bg-gray-50 border-b border-gray-200">
                                     <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
                                     <th class="p-3 text-sm font-semibold text-gray-600">Nombre</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Acciones</th>
                                 </tr>
-                            </tbody>
+                            </thead>
                             <tbody id="tabla-categorias"></tbody>
                         </table>
                     </div>
@@ -53,13 +55,14 @@
 
             <section id="sec-idiomas" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Nuevo Idioma</h2>
+                    <h2 id="titulo-form-idioma" class="text-lg font-bold mb-4 text-indigo-600">Nuevo Idioma</h2>
                     <form id="form-idioma" onsubmit="guardarIdioma(event)">
+                        <input type="hidden" id="idioma-id">
                         <div class="mb-4">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Idioma</label>
                             <input type="text" id="idioma-nombre" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
-                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Idioma</button>
+                        <button type="submit" id="btn-submit-idioma" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Idioma</button>
                     </form>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
@@ -70,6 +73,7 @@
                                 <tr class="bg-gray-50 border-b border-gray-200">
                                     <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
                                     <th class="p-3 text-sm font-semibold text-gray-600">Idioma</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="tabla-idiomas"></tbody>
@@ -78,11 +82,11 @@
                 </div>
             </section>
 
-           <section id="sec-clientes" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+            <section id="sec-clientes" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Nuevo Cliente</h2>
+                    <h2 id="titulo-form-cli" class="text-lg font-bold mb-4 text-indigo-600">Nuevo Cliente</h2>
                     <form id="form-cliente" onsubmit="guardarCliente(event)">
-                        <div class="mb-3">
+                        <input type="hidden" id="cli-id"> <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
                             <input type="text" id="cli-nombre" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
@@ -94,7 +98,7 @@
                             <label class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
                             <input type="email" id="cli-correo" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
-                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Cliente</button>
+                        <button type="submit" id="btn-submit-cli" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Cliente</button>
                     </form>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
@@ -106,7 +110,7 @@
                                     <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
                                     <th class="p-3 text-sm font-semibold text-gray-600">Nombre Completo</th>
                                     <th class="p-3 text-sm font-semibold text-gray-600">Correo</th>
-                                </tr>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Acciones</th> </tr>
                             </thead>
                             <tbody id="tabla-clientes"></tbody>
                         </table>
@@ -116,25 +120,25 @@
 
             <section id="sec-peliculas" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Nueva Película</h2>
+                    <h2 id="titulo-form-pel" class="text-lg font-bold mb-4 text-indigo-600">Nueva Película</h2>
                     <form id="form-pelicula" onsubmit="guardarPelicula(event)">
-                        <div class="mb-3">
+                        <input type="hidden" id="pel-id"> <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Título de la Película</label>
                             <input type="text" id="pel-titulo" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
                         <div class="mb-3">
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Categoría (ID)</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Categoría</label>
                             <select id="pel-categoria" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
                                 <option value="">Seleccione una categoría...</option>
                             </select>
                         </div>
                         <div class="mb-4">
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Idioma (ID)</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Idioma</label>
                             <select id="pel-idioma" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
                                 <option value="">Seleccione un idioma...</option>
                             </select>
                         </div>
-                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Película</button>
+                        <button type="submit" id="btn-submit-pel" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Guardar Película</button>
                     </form>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
@@ -145,9 +149,9 @@
                                 <tr class="bg-gray-50 border-b border-gray-200">
                                     <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
                                     <th class="p-3 text-sm font-semibold text-gray-600">Título</th>
-                                    <th class="p-3 text-sm font-semibold text-gray-600">Cat ID</th>
-                                    <th class="p-3 text-sm font-semibold text-gray-600">Idioma ID</th>
-                                </tr>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Categoría</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Idioma</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Acciones</th> </tr>
                             </thead>
                             <tbody id="tabla-peliculas"></tbody>
                         </table>
@@ -157,9 +161,9 @@
 
             <section id="sec-alquileres" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-                    <h2 class="text-lg font-bold mb-4 text-indigo-600">Registrar Alquiler</h2>
+                    <h2 id="titulo-form-alq" class="text-lg font-bold mb-4 text-indigo-600">Registrar Alquiler</h2>
                     <form id="form-alquiler" onsubmit="guardarAlquiler(event)">
-                        <div class="mb-3">
+                        <input type="hidden" id="alq-id"> <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Cliente</label>
                             <select id="alq-cliente" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
                                 <option value="">Seleccione un cliente...</option>
@@ -175,7 +179,7 @@
                             <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Alquiler</label>
                             <input type="date" id="alq-fecha" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
-                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Registrar Alquiler</button>
+                        <button type="submit" id="btn-submit-alq" class="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 transition">Registrar Alquiler</button>
                     </form>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 md:col-span-2">
@@ -185,10 +189,10 @@
                             <thead>
                                 <tr class="bg-gray-50 border-b border-gray-200">
                                     <th class="p-3 text-sm font-semibold text-gray-600">ID</th>
-                                    <th class="p-3 text-sm font-semibold text-gray-600">Cliente ID</th>
-                                    <th class="p-3 text-sm font-semibold text-gray-600">Película ID</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Cliente</th>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Película</th>
                                     <th class="p-3 text-sm font-semibold text-gray-600">Fecha</th>
-                                </tr>
+                                    <th class="p-3 text-sm font-semibold text-gray-600">Acciones</th> </tr>
                             </thead>
                             <tbody id="tabla-alquileres"></tbody>
                         </table>
@@ -209,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ============================================================
-// FUNCIONES GET
+// FUNCIONES GET (CON ENLAZADO DE NOMBRES)
 // ============================================================
 
 function cargarCategorias() {
@@ -225,6 +229,10 @@ function cargarCategorias() {
                 tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
                     <td class="p-3 text-sm">${c.id}</td>
                     <td class="p-3 text-sm">${c.nombre}</td>
+                    <td class="p-3 text-sm space-x-2">
+                        <button onclick="prepararEditarCategoria(${c.id}, '${c.nombre}')" class="bg-amber-500 text-white px-2 py-1 rounded text-xs hover:bg-amber-600 transition">Editar</button>
+                        <button onclick="eliminarCategoria(${c.id})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600 transition">Eliminar</button>
+                    </td>
                 </tr>`;
                 selectPel.innerHTML += `<option value="${c.id}">${c.nombre}</option>`;
             });
@@ -244,6 +252,10 @@ function cargarIdiomas() {
                 tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
                     <td class="p-3 text-sm">${i.id}</td>
                     <td class="p-3 text-sm">${i.nombre}</td>
+                    <td class="p-3 text-sm space-x-2">
+                        <button onclick="prepararEditarIdioma(${i.id}, '${i.nombre}')" class="bg-amber-500 text-white px-2 py-1 rounded text-xs hover:bg-amber-600 transition">Editar</button>
+                        <button onclick="eliminarIdioma(${i.id})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600 transition">Eliminar</button>
+                    </td>
                 </tr>`;
                 selectPel.innerHTML += `<option value="${i.id}">${i.nombre}</option>`;
             });
@@ -264,6 +276,10 @@ function cargarClientes() {
                     <td class="p-3 text-sm">${c.id}</td>
                     <td class="p-3 text-sm">${c.nombre} ${c.apellido}</td>
                     <td class="p-3 text-sm">${c.correo}</td>
+                    <td class="p-3 text-sm space-x-2">
+                        <button onclick="prepararEditarCliente(${c.id}, '${c.nombre}', '${c.apellido}', '${c.correo}')" class="bg-amber-500 text-white px-2 py-1 rounded text-xs hover:bg-amber-600 transition">Editar</button>
+                        <button onclick="eliminarCliente(${c.id})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600 transition">Eliminar</button>
+                    </td>
                 </tr>`;
                 selectAlq.innerHTML += `<option value="${c.id}">${c.nombre} ${c.apellido}</option>`;
             });
@@ -282,9 +298,13 @@ function cargarPeliculas() {
             datos.forEach(p => {
                 tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
                     <td class="p-3 text-sm">${p.id}</td>
-                    <td class="p-3 text-sm">${p.titulo}</td>
-                    <td class="p-3 text-sm">${p.categoria_id}</td>
-                    <td class="p-3 text-sm">${p.idioma_id}</td>
+                    <td class="p-3 text-sm font-semibold">${p.titulo}</td>
+                    <td class="p-3 text-sm text-indigo-600 font-medium">${p.categoria_nombre}</td>
+                    <td class="p-3 text-sm text-gray-600">${p.idioma_nombre}</td>
+                    <td class="p-3 text-sm whitespace-nowrap space-x-2">
+                        <button onclick="prepararEditarPelicula(${p.id}, '${p.titulo}', ${p.categoria_id}, ${p.idioma_id})" class="bg-amber-500 text-white px-2 py-1 rounded text-xs hover:bg-amber-600 transition">Editar</button>
+                        <button onclick="eliminarPelicula(${p.id})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600 transition">Eliminar</button>
+                    </td>
                 </tr>`;
                 selectAlq.innerHTML += `<option value="${p.id}">${p.titulo}</option>`;
             });
@@ -300,68 +320,147 @@ function cargarAlquileres() {
             datos.forEach(a => {
                 tbody.innerHTML += `<tr class="border-b border-gray-100 hover:bg-gray-50">
                     <td class="p-3 text-sm">${a.id}</td>
-                    <td class="p-3 text-sm">${a.cliente_id}</td>
-                    <td class="p-3 text-sm">${a.pelicula_id}</td>
+                    <td class="p-3 text-sm">${a.cliente_nombre}</td>
+                    <td class="p-3 text-sm font-medium">${a.pelicula_titulo}</td>
                     <td class="p-3 text-sm">${a.fecha}</td>
+                    <td class="p-3 text-sm whitespace-nowrap space-x-2">
+                        <button onclick="prepararEditarAlquiler(${a.id}, ${a.cliente_id}, ${a.pelicula_id}, '${a.fecha}')" class="bg-amber-500 text-white px-2 py-1 rounded text-xs hover:bg-amber-600 transition inline-block">Editar</button>
+                        <button onclick="eliminarAlquiler(${a.id})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600 transition inline-block">Eliminar</button>
+                    </td>
                 </tr>`;
             });
         });
 }
 
 // ============================================================
-// FUNCIONES POST
+// FUNCIONES ACCIONES (NUEVAS OPERACIONES DEL CRUD)
 // ============================================================
 
+// --- CATEGORÍAS ---
 function guardarCategoria(event) {
     event.preventDefault();
-    const objetoCategoria = { nombre: document.getElementById('cat-nombre').value };
+    const id = document.getElementById('cat-id').value;
+    const nombre = document.getElementById('cat-nombre').value;
 
-    fetch('/categories' in window ? '/categories' : '/categorias', {
-        method: 'POST',
+    const url = id ? `/categorias/${id}` : '/categorias';
+    const method = id ? 'PUT' : 'POST';
+
+    fetch(url, {
+        method: method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(objetoCategoria)
+        body: JSON.stringify({ nombre: nombre })
     })
     .then(res => res.json())
     .then(data => {
         if(data.error) alert("Error: " + data.error);
         else {
             alert(data.message);
-            document.getElementById('form-categoria').reset();
+            cancelarEdicionCategoria();
             cargarCategorias();
         }
     });
 }
 
+function prepararEditarCategoria(id, nombre) {
+    document.getElementById('cat-id').value = id;
+    document.getElementById('cat-nombre').value = nombre;
+    document.getElementById('titulo-form-cat').innerText = "Editar Categoría";
+    document.getElementById('btn-submit-cat').innerText = "Actualizar Cambios";
+    document.getElementById('btn-submit-cat').classList.replace('bg-indigo-600', 'bg-amber-500');
+}
+
+function cancelarEdicionCategoria() {
+    document.getElementById('form-categoria').reset();
+    document.getElementById('cat-id').value = '';
+    document.getElementById('titulo-form-cat').innerText = "Nueva Categoría";
+    document.getElementById('btn-submit-cat').innerText = "Guardar Categoría";
+    document.getElementById('btn-submit-cat').classList.replace('bg-amber-500', 'bg-indigo-600');
+}
+
+function eliminarCategoria(id) {
+    if(confirm("¿Seguro que deseas eliminar esta categoría?")) {
+        fetch(`/categorias/${id}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if(data.error) alert(data.error);
+            else {
+                alert(data.message);
+                cargarCategorias();
+            }
+        });
+    }
+}
+
+// --- IDIOMAS ---
 function guardarIdioma(event) {
     event.preventDefault();
-    const objetoIdioma = { nombre: document.getElementById('idioma-nombre').value };
+    const id = document.getElementById('idioma-id').value;
+    const nombre = document.getElementById('idioma-nombre').value;
 
-    fetch('/idiomas', {
-        method: 'POST',
+    const url = id ? `/idiomas/${id}` : '/idiomas';
+    const method = id ? 'PUT' : 'POST';
+
+    fetch(url, {
+        method: method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(objetoIdioma)
+        body: JSON.stringify({ nombre: nombre })
     })
     .then(res => res.json())
     .then(data => {
         if(data.error) alert("Error: " + data.error);
         else {
             alert(data.message);
-            document.getElementById('form-idioma').reset();
+            cancelarEdicionIdioma();
             cargarIdiomas();
         }
     });
 }
 
+function prepararEditarIdioma(id, nombre) {
+    document.getElementById('idioma-id').value = id;
+    document.getElementById('idioma-nombre').value = nombre;
+    document.getElementById('titulo-form-idioma').innerText = "Editar Idioma";
+    document.getElementById('btn-submit-idioma').innerText = "Actualizar Cambios";
+    document.getElementById('btn-submit-idioma').classList.replace('bg-indigo-600', 'bg-amber-500');
+}
+
+function cancelarEdicionIdioma() {
+    document.getElementById('form-idioma').reset();
+    document.getElementById('idioma-id').value = '';
+    document.getElementById('titulo-form-idioma').innerText = "Nuevo Idioma";
+    document.getElementById('btn-submit-idioma').innerText = "Guardar Idioma";
+    document.getElementById('btn-submit-idioma').classList.replace('bg-amber-500', 'bg-indigo-600');
+}
+
+function eliminarIdioma(id) {
+    if(confirm("¿Seguro que deseas eliminar este idioma?")) {
+        fetch(`/idiomas/${id}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if(data.error) alert(data.error);
+            else {
+                alert(data.message);
+                cargarIdiomas();
+            }
+        });
+    }
+}
+
+// --- CLIENTES ---
 function guardarCliente(event) {
     event.preventDefault();
+    const id = document.getElementById('cli-id').value;
     const objetoCliente = {
         nombre: document.getElementById('cli-nombre').value,
         apellido: document.getElementById('cli-apellido').value,
         correo: document.getElementById('cli-correo').value
     };
 
-    fetch('/clientes', {
-        method: 'POST',
+    const url = id ? `/clientes/${id}` : '/clientes';
+    const method = id ? 'PUT' : 'POST';
+
+    fetch(url, {
+        method: method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(objetoCliente)
     })
@@ -370,22 +469,60 @@ function guardarCliente(event) {
         if(data.error) alert("Error: " + data.error);
         else {
             alert(data.message);
-            document.getElementById('form-cliente').reset();
+            cancelarEdicionCliente();
             cargarClientes();
+            cargarAlquileres(); // Recargar alquileres por si cambió el nombre
         }
     });
 }
 
+function prepararEditarCliente(id, nombre, apellido, correo) {
+    document.getElementById('cli-id').value = id;
+    document.getElementById('cli-nombre').value = nombre;
+    document.getElementById('cli-apellido').value = apellido;
+    document.getElementById('cli-correo').value = correo;
+    document.getElementById('titulo-form-cli').innerText = "Editar Cliente";
+    document.getElementById('btn-submit-cli').innerText = "Actualizar Cambios";
+    document.getElementById('btn-submit-cli').classList.replace('bg-indigo-600', 'bg-amber-500');
+}
+
+function cancelarEdicionCliente() {
+    document.getElementById('form-cliente').reset();
+    document.getElementById('cli-id').value = '';
+    document.getElementById('titulo-form-cli').innerText = "Nuevo Cliente";
+    document.getElementById('btn-submit-cli').innerText = "Guardar Cliente";
+    document.getElementById('btn-submit-cli').classList.replace('bg-amber-500', 'bg-indigo-600');
+}
+
+function eliminarCliente(id) {
+    if(confirm("¿Seguro que deseas eliminar este cliente?")) {
+        fetch(`/clientes/${id}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if(data.error) alert(data.error);
+            else {
+                alert(data.message);
+                cargarClientes();
+            }
+        });
+    }
+}
+
+// --- PELÍCULAS ---
 function guardarPelicula(event) {
     event.preventDefault();
+    const id = document.getElementById('pel-id').value;
     const objetoPelicula = {
         titulo: document.getElementById('pel-titulo').value,
         categoria_id: parseInt(document.getElementById('pel-categoria').value),
         idioma_id: parseInt(document.getElementById('pel-idioma').value)
     };
 
-    fetch('/peliculas', {
-        method: 'POST',
+    const url = id ? `/peliculas/${id}` : '/peliculas';
+    const method = id ? 'PUT' : 'POST';
+
+    fetch(url, {
+        method: method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(objetoPelicula)
     })
@@ -394,22 +531,60 @@ function guardarPelicula(event) {
         if(data.error) alert("Error: " + data.error);
         else {
             alert(data.message);
-            document.getElementById('form-pelicula').reset();
+            cancelarEdicionPelicula();
             cargarPeliculas();
+            cargarAlquileres(); // Recargar alquileres por si cambió el título
         }
     });
 }
 
+function prepararEditarPelicula(id, titulo, categoria_id, idioma_id) {
+    document.getElementById('pel-id').value = id;
+    document.getElementById('pel-titulo').value = titulo;
+    document.getElementById('pel-categoria').value = categoria_id;
+    document.getElementById('pel-idioma').value = idioma_id;
+    document.getElementById('titulo-form-pel').innerText = "Editar Película";
+    document.getElementById('btn-submit-pel').innerText = "Actualizar Cambios";
+    document.getElementById('btn-submit-pel').classList.replace('bg-indigo-600', 'bg-amber-500');
+}
+
+function cancelarEdicionPelicula() {
+    document.getElementById('form-pelicula').reset();
+    document.getElementById('pel-id').value = '';
+    document.getElementById('titulo-form-pel').innerText = "Nueva Película";
+    document.getElementById('btn-submit-pel').innerText = "Guardar Película";
+    document.getElementById('btn-submit-pel').classList.replace('bg-amber-500', 'bg-indigo-600');
+}
+
+function eliminarPelicula(id) {
+    if(confirm("¿Seguro que deseas eliminar esta película?")) {
+        fetch(`/peliculas/${id}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if(data.error) alert(data.error);
+            else {
+                alert(data.message);
+                cargarPeliculas();
+            }
+        });
+    }
+}
+
+// --- ALQUILERES ---
 function guardarAlquiler(event) {
     event.preventDefault();
+    const id = document.getElementById('alq-id').value;
     const objetoAlquiler = {
         cliente_id: parseInt(document.getElementById('alq-cliente').value),
         pelicula_id: parseInt(document.getElementById('alq-pelicula').value),
         fecha: document.getElementById('alq-fecha').value
     };
 
-    fetch('/alquileres', {
-        method: 'POST',
+    const url = id ? `/alquileres/${id}` : '/alquileres';
+    const method = id ? 'PUT' : 'POST';
+
+    fetch(url, {
+        method: method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(objetoAlquiler)
     })
@@ -418,21 +593,50 @@ function guardarAlquiler(event) {
         if(data.error) alert("Error: " + data.error);
         else {
             alert(data.message);
-            document.getElementById('form-alquiler').reset();
+            cancelarEdicionAlquiler();
             cargarAlquileres();
         }
     });
 }
 
+function prepararEditarAlquiler(id, cliente_id, pelicula_id, fecha) {
+    document.getElementById('alq-id').value = id;
+    document.getElementById('alq-cliente').value = cliente_id;
+    document.getElementById('alq-pelicula').value = pelicula_id;
+    document.getElementById('alq-fecha').value = fecha;
+    document.getElementById('titulo-form-alq').innerText = "Editar Alquiler";
+    document.getElementById('btn-submit-alq').innerText = "Actualizar Cambios";
+    document.getElementById('btn-submit-alq').classList.replace('bg-indigo-600', 'bg-amber-500');
+}
+
+function cancelarEdicionAlquiler() {
+    document.getElementById('form-alquiler').reset();
+    document.getElementById('alq-id').value = '';
+    document.getElementById('titulo-form-alq').innerText = "Registrar Alquiler";
+    document.getElementById('btn-submit-alq').innerText = "Registrar Alquiler";
+    document.getElementById('btn-submit-alq').classList.replace('bg-amber-500', 'bg-indigo-600');
+}
+
+function eliminarAlquiler(id) {
+    if(confirm("¿Seguro que deseas eliminar este registro de alquiler?")) {
+        fetch(`/alquileres/${id}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if(data.error) alert(data.error);
+            else {
+                alert(data.message);
+                cargarAlquileres();
+            }
+        });
+    }
+}
 
 function cambiarPestana(idSeccion) {
-    
     document.querySelectorAll('.tab-content').forEach(sec => {
         sec.classList.remove('block');
         sec.classList.add('hidden');
     });
 
-   
     const seccionActiva = document.getElementById('sec-' + idSeccion);
     if(seccionActiva) {
         seccionActiva.classList.remove('hidden');

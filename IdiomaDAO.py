@@ -17,3 +17,17 @@ class IdiomaDAO:
     def obtener_todos(self):
         return self.db.query(Idioma).all()
 
+    def actualizar (self, id_idioma, nombre):
+        idioma = self.db.query(Idioma).filter(Idioma.id == id_idioma).first()
+        if idioma:
+            idioma.nombre = nombre
+            self.db.commit()
+        return idioma
+    
+    def eliminar (self, id_idioma):
+        idioma = self.db.query(Idioma).filter(Idioma.id == id_idioma).first()
+        if idioma:
+            self.db.delete(idioma)
+            self.db.commit()
+            return True
+        return False
